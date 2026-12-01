@@ -8,10 +8,11 @@ pan_gu_zhi_bai: true
 
 ## 关于我
 
-你好，我是 Jiayu Hu。
+你好，我是 qiuqiu。   
 
-- GitHub：[@hjy271828](https://github.com/hjy271828)
-- 邮箱：hjy271828 #at# sjtu.edu.cn
+喜欢羽毛球，摇滚，收藏钱币。
+
+擅长用大脑拟合。
 
 ## 友情链接🔗
 

@@ -1,4 +1,4 @@
-# Jiayu Hu 的博客
+# Qiuqiu 的博客
 
 地址：<https://qiuqiu-blog.pages.dev>
 
