@@ -22,9 +22,9 @@ highlight_theme: default # "default" (default), "tomorrow", "tomorrow-night", "t
 url     : https://qiuqiu-blog.pages.dev # the base hostname & protocol for your site e.g. https://www.someone.com
 permanent_url: https://qiuqiu-blog.pages.dev # 评论区按此地址区分页面，换域名后保持不变即可保留评论
 baseurl : "" # 假如你的博客是建在某个目录下的，请在这里加上目录名，并且下面配置的所有链接里的`/public`前也要加，即`/your_baseurl/public`。这一项结尾不要有'/'
-title   : Jiayu Hu 的博客
+title   : Qiuqiu 的博客
 title_description: ""
-website_meta_description: "Jiayu Hu 的博客 - 首页"
+website_meta_description: "Qiuqiu 的博客 - 首页"
 
 webmaster_verifications: # <https://jekyll.github.io/jekyll-seo-tag/usage/>，需要时填入各搜索引擎站长平台给的验证码
   # google:
