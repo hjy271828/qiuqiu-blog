@@ -30,8 +30,6 @@ _site/
 
 .zettle-notes/
 
-# memories 筛选器的 CDP 测试脚手架（本地跑，不进仓库）
 .tmp-test/
 
-# 本地使用笔记（写作/部署指南、博文模板）
 /_notes/
