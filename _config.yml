@@ -123,6 +123,7 @@ comments:
     category: "Announcements" 
     category-id: "DIC_kwDOWANfS84DM2p"
     lang: zh-CN
+    theme: "" # 留空 = 使用 assets/css/giscus-theme.scss（按 text_skin 自动生成，与博客配色一致）；也可填 giscus 内置主题名，如 "light"、"preferred_color_scheme"
 ## I use giscus!
 
 ## => Pageview
@@ -153,6 +154,9 @@ kramdown:
   smart_quotes: apos,apos,quot,quot # 禁用自动转全角引号，默认值：lsquo,rsquo,ldquo,rdquo；参考：https://kramdown.gettalong.org/options.html#:~:text=by%3A%20RemoveHtmlTags%20converter-,smart_quotes,-Defines%20the%20HTML
 highlighter : rouge
 permalink   : /posts/:title
+
+include:
+  - _headers # Cloudflare Pages 响应头配置（giscus 主题需要 CORS），Jekyll 默认会忽略下划线开头的文件
 
 exclude:
   - CHANGELOG.md

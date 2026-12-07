@@ -1,5 +1,11 @@
 {%- assign _giscus = site.comments.giscus -%}
 {%- if page.id and _giscus.repo-id and _giscus.repo-id != '' -%}
+{%- if _giscus.theme and _giscus.theme != '' -%}
+  {%- assign _giscus_theme = _giscus.theme -%}
+{%- else -%}
+  {%- comment -%}用线上固定地址：giscus 运行在 https 的 iframe 里，读不到本地 http://localhost 的文件；?v= 防止换皮肤后被 CDN 缓存{%- endcomment -%}
+  {%- capture _giscus_theme -%}{{ site.permanent_url | default: site.url }}{{ site.baseurl }}/assets/css/giscus-theme.css?v={{ site.time | date: '%s' }}{%- endcapture -%}
+{%- endif -%}
 <!--特殊界面只有手动设置才有id-->
 <!-- 用 page.id 作为讨论的唯一标识（specific + strict），换域名或改链接格式后评论不丢 -->
 <script src="https://giscus.app/client.js"
@@ -13,7 +19,7 @@
   data-reactions-enabled="1"
   data-emit-metadata="0"
   data-input-position="top"
-  data-theme="preferred_color_scheme"
+  data-theme="{{ _giscus_theme }}"
   data-lang="{{ _giscus.lang | default: 'zh-CN' }}"
   data-loading="lazy"
   crossorigin="anonymous"

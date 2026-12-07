@@ -1,0 +1,4 @@
+# Cloudflare Pages 自定义响应头：https://developers.cloudflare.com/pages/configuration/headers/
+# giscus 以 crossorigin="anonymous" 加载自定义主题，必须允许跨域，否则评论区样式加载失败
+/assets/css/giscus-theme.css
+  Access-Control-Allow-Origin: *

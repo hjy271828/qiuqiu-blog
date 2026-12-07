@@ -1,0 +1,171 @@
+---
+---
+
+// giscus 评论区自定义主题：颜色全部取自 _config.yml 中 text_skin 对应的皮肤变量，
+// 换皮肤后评论区会自动跟着变。giscus 通过 data-theme 加载本文件（需 CORS，见根目录 _headers）。
+// 变量清单参考 https://github.com/giscus/giscus/blob/main/styles/themes/light.css
+// 上面两行 --- 是 Jekyll 要求的空 front matter（有它才会编译本文件），不能删。
+
+@import "skins/{{ site.text_skin | default: site.data.variables.default.text_skin }}";
+
+$giscus-is-dark: lightness($background-color) < 50%;
+
+// 由皮肤颜色推导出的几档"灰"：在背景色上叠加不同比例的文字色
+$giscus-canvas-subtle: mix($text-color-d, $background-color, 3%);
+$giscus-gray-1:        mix($text-color-d, $background-color, 8%);
+$giscus-btn-border:    rgba($text-color-d, .15);
+
+main {
+  // 与正文一致的字体（见 assets/css/younglord.css 中 .wrap）
+  font-family: "Source Sans Pro", "Hiragino Sans GB", "Microsoft Yahei", SimSun, Helvetica, Arial, sans-serif;
+
+  // 文字与背景
+  --color-fg-default: #{$text-color};
+  --color-fg-muted: #{$text-color-l};
+  --color-fg-subtle: #{mix($text-color-l, $background-color, 80%)};
+  --color-canvas-default: #{$background-color};
+  --color-canvas-overlay: #{$background-color};
+  --color-canvas-inset: #{$giscus-canvas-subtle};
+  --color-canvas-subtle: #{$giscus-canvas-subtle};
+  --color-border-default: #{$border-color};
+  --color-border-muted: #{$border-color-l};
+  --color-neutral-muted: #{rgba($text-color-l, .2)};
+  --color-primer-shadow-inset: inset 0 1px 0 #{rgba($border-color, .2)};
+
+  // 强调色 = 博客链接/主按钮颜色
+  --color-accent-fg: #{$main-color-1};
+  --color-accent-emphasis: #{$main-color-1};
+  --color-accent-muted: #{rgba($main-color-1, .4)};
+  --color-accent-subtle: #{mix($main-color-1, $background-color, 10%)};
+
+  // 普通按钮
+  --color-btn-text: #{$text-color};
+  --color-btn-bg: #{$giscus-canvas-subtle};
+  --color-btn-border: #{$giscus-btn-border};
+  --color-btn-shadow: 0 1px 0 #{rgba($text-color-d, .04)};
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #{mix($text-color-d, $background-color, 6%)};
+  --color-btn-hover-border: #{$giscus-btn-border};
+  --color-btn-active-bg: #{mix($text-color-d, $background-color, 9%)};
+  --color-btn-active-border: #{$giscus-btn-border};
+  --color-btn-selected-bg: #{$giscus-gray-1};
+
+  // 主按钮（"评论"按钮）= 博客 .button--primary
+  --color-btn-primary-text: #{$text-color-1};
+  --color-btn-primary-bg: #{$main-color-1};
+  --color-btn-primary-border: #{$giscus-btn-border};
+  --color-btn-primary-shadow: 0 1px 0 #{rgba($text-color-d, .1)};
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #{mix(#000, $main-color-1, 8%)};
+  --color-btn-primary-hover-border: #{$giscus-btn-border};
+  --color-btn-primary-selected-bg: #{mix(#000, $main-color-1, 15%)};
+  --color-btn-primary-selected-shadow: inset 0 1px 0 #{rgba(#000, .2)};
+  --color-btn-primary-disabled-text: #{rgba($text-color-1, .8)};
+  --color-btn-primary-disabled-bg: #{mix($main-color-1, $background-color, 50%)};
+  --color-btn-primary-disabled-border: #{$giscus-btn-border};
+
+  // 其他控件
+  --color-action-list-item-default-hover-bg: #{rgba($text-color-d, .06)};
+  --color-segmented-control-bg: #{$giscus-gray-1};
+  --color-segmented-control-button-bg: #{$background-color};
+  --color-segmented-control-button-selected-border: #{$border-color};
+  --color-scale-gray-1: #{$giscus-gray-1};
+  --color-scale-blue-1: #{mix($main-color-1, $background-color, 25%)};
+  --color-social-reaction-bg-hover: var(--color-scale-gray-1);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-1);
+
+  // 状态色与代码高亮：沿用 GitHub Primer 配色（MIT License, Copyright (c) 2018 GitHub Inc.）
+  @if $giscus-is-dark {
+    --color-success-fg: #3fb950;
+    --color-attention-fg: #d29922;
+    --color-attention-muted: rgba(187, 128, 9, .4);
+    --color-attention-subtle: rgba(187, 128, 9, .15);
+    --color-danger-fg: #f85149;
+    --color-danger-muted: rgba(248, 81, 73, .4);
+    --color-danger-subtle: rgba(248, 81, 73, .1);
+    --color-prettylights-syntax-comment: #8b949e;
+    --color-prettylights-syntax-constant: #79c0ff;
+    --color-prettylights-syntax-entity: #d2a8ff;
+    --color-prettylights-syntax-storage-modifier-import: #c9d1d9;
+    --color-prettylights-syntax-entity-tag: #7ee787;
+    --color-prettylights-syntax-keyword: #ff7b72;
+    --color-prettylights-syntax-string: #a5d6ff;
+    --color-prettylights-syntax-variable: #ffa657;
+    --color-prettylights-syntax-brackethighlighter-unmatched: #f85149;
+    --color-prettylights-syntax-invalid-illegal-text: #f0f6fc;
+    --color-prettylights-syntax-invalid-illegal-bg: #8e1519;
+    --color-prettylights-syntax-carriage-return-text: #f0f6fc;
+    --color-prettylights-syntax-carriage-return-bg: #b62324;
+    --color-prettylights-syntax-string-regexp: #7ee787;
+    --color-prettylights-syntax-markup-list: #f2cc60;
+    --color-prettylights-syntax-markup-heading: #1f6feb;
+    --color-prettylights-syntax-markup-italic: #c9d1d9;
+    --color-prettylights-syntax-markup-bold: #c9d1d9;
+    --color-prettylights-syntax-markup-deleted-text: #ffdcd7;
+    --color-prettylights-syntax-markup-deleted-bg: #67060c;
+    --color-prettylights-syntax-markup-inserted-text: #aff5b4;
+    --color-prettylights-syntax-markup-inserted-bg: #033a16;
+    --color-prettylights-syntax-markup-changed-text: #ffdfb6;
+    --color-prettylights-syntax-markup-changed-bg: #5a1e02;
+    --color-prettylights-syntax-markup-ignored-text: #c9d1d9;
+    --color-prettylights-syntax-markup-ignored-bg: #1158c7;
+    --color-prettylights-syntax-meta-diff-range: #d2a8ff;
+    --color-prettylights-syntax-brackethighlighter-angle: #8b949e;
+    --color-prettylights-syntax-sublimelinter-gutter-mark: #484f58;
+    --color-prettylights-syntax-constant-other-reference-link: #a5d6ff;
+  } @else {
+    --color-success-fg: #1a7f37;
+    --color-attention-fg: #9a6700;
+    --color-attention-muted: rgba(212, 167, 44, .4);
+    --color-attention-subtle: #fff8c5;
+    --color-danger-fg: #d1242f;
+    --color-danger-muted: rgba(255, 129, 130, .4);
+    --color-danger-subtle: #ffebe9;
+    --color-prettylights-syntax-comment: #6e7781;
+    --color-prettylights-syntax-constant: #0550ae;
+    --color-prettylights-syntax-entity: #8250df;
+    --color-prettylights-syntax-storage-modifier-import: #24292f;
+    --color-prettylights-syntax-entity-tag: #116329;
+    --color-prettylights-syntax-keyword: #cf222e;
+    --color-prettylights-syntax-string: #0a3069;
+    --color-prettylights-syntax-variable: #953800;
+    --color-prettylights-syntax-brackethighlighter-unmatched: #82071e;
+    --color-prettylights-syntax-invalid-illegal-text: #f6f8fa;
+    --color-prettylights-syntax-invalid-illegal-bg: #82071e;
+    --color-prettylights-syntax-carriage-return-text: #f6f8fa;
+    --color-prettylights-syntax-carriage-return-bg: #cf222e;
+    --color-prettylights-syntax-string-regexp: #116329;
+    --color-prettylights-syntax-markup-list: #3b2300;
+    --color-prettylights-syntax-markup-heading: #0550ae;
+    --color-prettylights-syntax-markup-italic: #24292f;
+    --color-prettylights-syntax-markup-bold: #24292f;
+    --color-prettylights-syntax-markup-deleted-text: #82071e;
+    --color-prettylights-syntax-markup-deleted-bg: #ffebe9;
+    --color-prettylights-syntax-markup-inserted-text: #116329;
+    --color-prettylights-syntax-markup-inserted-bg: #dafbe1;
+    --color-prettylights-syntax-markup-changed-text: #953800;
+    --color-prettylights-syntax-markup-changed-bg: #ffd8b5;
+    --color-prettylights-syntax-markup-ignored-text: #eaeef2;
+    --color-prettylights-syntax-markup-ignored-bg: #0550ae;
+    --color-prettylights-syntax-meta-diff-range: #8250df;
+    --color-prettylights-syntax-brackethighlighter-angle: #57606a;
+    --color-prettylights-syntax-sublimelinter-gutter-mark: #8c959f;
+    --color-prettylights-syntax-constant-other-reference-link: #0a3069;
+  }
+}
+
+main .pagination-loader-container {
+  @if $giscus-is-dark {
+    background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg");
+  } @else {
+    background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line.svg");
+  }
+}
+
+main .gsc-loading-image {
+  @if $giscus-is-dark {
+    background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif");
+  } @else {
+    background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
+  }
+}
