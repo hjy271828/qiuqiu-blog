@@ -116,11 +116,14 @@ sharing:
 ## => Comments
 ##############################
 comments:
-  provider: cusdis # false (default), "disqus", "gitalk", "valine", "custom", "cusdis"
-  cusdis:
-    app-id: "" # 在 https://cusdis.com 注册后填入自己的 app-id；留空则不显示评论区
-## I use cusdis!
-## Other provider config is removed.
+  provider: giscus # false (default), "disqus", "gitalk", "valine", "custom", "giscus"
+  giscus:
+    repo: "hjy271828/qiuqiu-blog" 
+    repo-id: "R_kgDOWANfSw" 
+    category: "Announcements" 
+    category-id: "DIC_kwDOWANfS84DM2p"
+    lang: zh-CN
+## I use giscus!
 
 ## => Pageview
 ##############################

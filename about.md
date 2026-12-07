@@ -24,4 +24,4 @@ pan_gu_zhi_bai: true
 
 本站点使用了[南方科技大学开源镜像站](https://mirrors.sustech.edu.cn/help/cdnjs.html)等公共 CDN 引用 CSS、JS 等资源文件，不建议屏蔽。
 
-本站点的评论系统由 [Cusdis](https://cusdis.com) 提供，屏蔽会导致无法查看或发表评论。
+本站点的评论系统由 [giscus](https://giscus.app/zh-CN) 提供，评论保存在 GitHub Discussions 中，发表评论需要登录 GitHub 账号。屏蔽 giscus.app 会导致无法查看或发表评论。

@@ -1,6 +1,6 @@
 {%- if jekyll.environment != 'development-IJUSTWANTIT!' -%}
-  {%- if site.comments.provider == 'cusdis' -%}
-    {%- include comments-providers/cusdis.html -%}
+  {%- if site.comments.provider == 'giscus' -%}
+    {%- include comments-providers/giscus.html -%}
   {%- elsif site.comments.provider == 'disqus' -%}
     {%- include comments-providers/disqus.html -%}
   {%- elsif site.comments.provider == 'gitalk' -%}

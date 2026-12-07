@@ -1,0 +1,23 @@
+{%- assign _giscus = site.comments.giscus -%}
+{%- if page.id and _giscus.repo-id and _giscus.repo-id != '' -%}
+<!--特殊界面只有手动设置才有id-->
+<!-- 用 page.id 作为讨论的唯一标识（specific + strict），换域名或改链接格式后评论不丢 -->
+<script src="https://giscus.app/client.js"
+  data-repo="{{ _giscus.repo }}"
+  data-repo-id="{{ _giscus.repo-id }}"
+  data-category="{{ _giscus.category }}"
+  data-category-id="{{ _giscus.category-id }}"
+  data-mapping="specific"
+  data-term="{{ page.id }}"
+  data-strict="1"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="{{ _giscus.lang | default: 'zh-CN' }}"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async>
+</script>
+<noscript>评论区需要启用 JavaScript。</noscript>
+{%- endif -%}
