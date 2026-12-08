@@ -4,6 +4,10 @@ title: 惠普 zbook 安装 arch linux 双系统记录
 slug: 惠普-zbook-安装-arch-linux-双系统记录
 ---
 
+记录下自己在 HP zbook 安装 arch linux 双系统。
+
+<!--more-->
+
 注：我安装的时候是跟着 [arch linux 中文 wiki](https://wiki.archlinuxcn.org/wiki/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97) ，大家安装的时候还是看那个去吧。此博客仅是记录，仅供参考。ai参与了博客的格式调整。
 
 ## 我做完的事情
@@ -136,11 +140,10 @@ nano /etc/pacman.d/mirrorlist
 
 就显示开始安装了！
 
-为了防止之后配置网络的时候出现问题，强烈建议：
+为了防止之后配置网络的时候出现问题，强烈建议安装
 ```shell
 pacstrap -K /mnt wpa_supplicant pcsclite libnl
 ```
-{:.note}
 
 安装完成后，生成fstab文件
 
